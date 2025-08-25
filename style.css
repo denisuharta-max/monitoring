@@ -1,0 +1,7 @@
+.profile-picture {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover; /* Mencegah gambar menjadi gepeng */
+    margin-left: 5px; /* Memberi sedikit jarak */
+}

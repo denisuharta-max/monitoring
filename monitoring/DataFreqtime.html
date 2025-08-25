@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Data Freqtime - Sistem Tanda Waktu Nasional</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #0050a0;
+            padding-bottom: 10px;
+        }
+        .header h1 {
+            color: #0056b3;
+            margin: 0;
+        }
+        .header p {
+            margin: 5px 0 0;
+            color: #666;
+        }
+        .form-container {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            max-width: 600px; /* Lebar form disesuaikan */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Membuat 2 kolom */
+            gap: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1; /* Membuat elemen ini memakan lebar penuh */
+        }
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .form-container button {
+            width: 100%;
+            padding: 12px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .form-container button:hover {
+            background-color: #218838;
+        }
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        thead {
+            background-color: #0056b3;
+            color: white;
+        }
+        thead th {
+            position: sticky;
+            top: 0;
+            background-color: #0056b3;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tbody tr:hover {
+            background-color: #e9ecef;
+        }
+                       /* Styling untuk tombol Back dan Save */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .action-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-back {
+            background-color: #e74c3c; /* Merah */
+        }
+        .btn-save {
+            background-color: #1abc9c; /* Hijau/Teal */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>FORM DATA FREQTIME</h1>
+            <p>SISTEM TANDA WAKTU NASIONAL</p>
+        </div>
+
+        <!-- Formulir untuk input manual -->
+        <div class="form-container">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="checkDateTime">Tanggal & Waktu</label>
+                    <input type="datetime-local" id="checkDateTime">
+                </div>
+                <div class="form-group">
+                    <label for="fileNameMid">File Name (MID)</label>
+                    <input type="number" id="fileNameMid" placeholder="Contoh: 60700">
+                </div>
+                <div class="form-group">
+                    <label for="capacityKbps">Capacity (Kbps)</label>
+                    <input type="number" id="capacityKbps" placeholder="Contoh: 75">
+                </div>
+                <div class="form-group">
+                    <label for="operatorOpt">Operator (OPT)</label>
+                    <input type="text" id="operatorOpt" placeholder="Contoh: MDM">
+                </div>
+                <div class="form-group">
+                    <label for="ledPower">Power (on)</label>
+                    <select id="ledPower"><option value="V">V</option><option value="-">-</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="ledOsc">OSC (On)</label>
+                    <select id="ledOsc"><option value="V">V</option><option value="-">-</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="ledExt">Ext (On)</label>
+                    <select id="ledExt"><option value="V">V</option><option value="-">-</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="ledNormal">Normal (Off)</label>
+                    <select id="ledNormal"><option value="-">-</option><option value="V">V</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="ledXyz">XYZ (On)</label>
+                    <select id="ledXyz"><option value="V">V</option><option value="-">-</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="ledGps">GPS (On)</label>
+                    <select id="ledGps"><option value="V">V</option><option value="-">-</option></select>
+                </div>
+                 <div class="form-group">
+                    <label for="ledNm1">NM1 (Off)</label>
+                    <select id="ledNm1"><option value="-">-</option><option value="V">V</option></select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="keterangan">Keterangan</label>
+                    <input type="text" id="keterangan" value="Normal">
+                </div>
+            </div>
+            <button onclick="tambahBaris()">Tambah Pengecekan Baru</button>
+        </div>
+
+        <div class="table-container">
+            <table id="freqtimeTable">
+                <thead>
+                    <tr>
+                        <th rowspan="2">No</th>
+                        <th rowspan="2">Tanggal Pengecekan</th>
+                        <th rowspan="2">File Name (MID)</th>
+                        <th rowspan="2">Capacity (Kbps)</th>
+                        <th colspan="7">LED</th>
+                        <th rowspan="2">Keterangan</th>
+                        <th rowspan="2">OPT</th>
+                    </tr>
+                    <tr>
+                        <th>Power (on)</th>
+                        <th>OSC (On)</th>
+                        <th>Ext (On)</th>
+                        <th>Normal (Off)</th>
+                        <th>XYZ (On)</th>
+                        <th>GPS (On)</th>
+                        <th>NM1 (Off)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Baris akan ditambahkan secara dinamis oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+                    <!-- Tombol Back dan Save ditambahkan di sini -->
+        <div class="action-buttons">
+            <button class="action-button btn-back" onclick="window.history.back()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="action-button btn-save" onclick="tambahBaris()">
+                <i class="fas fa-save"></i> Save
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let nomorUrut = 1;
+
+        function tambahBaris() {
+            // Mengambil semua nilai dari form
+            const dateTimeValue = document.getElementById('checkDateTime').value;
+            const fileName = document.getElementById('fileNameMid').value;
+            const capacity = document.getElementById('capacityKbps').value;
+            const operator = document.getElementById('operatorOpt').value.toUpperCase();
+            const ledPower = document.getElementById('ledPower').value;
+            const ledOsc = document.getElementById('ledOsc').value;
+            const ledExt = document.getElementById('ledExt').value;
+            const ledNormal = document.getElementById('ledNormal').value;
+            const ledXyz = document.getElementById('ledXyz').value;
+            const ledGps = document.getElementById('ledGps').value;
+            const ledNm1 = document.getElementById('ledNm1').value;
+            const keterangan = document.getElementById('keterangan').value;
+
+            // Validasi input dasar
+            if (!dateTimeValue || !fileName || !capacity || !operator) {
+                alert("Harap isi field utama (Tanggal & Waktu, File Name, Capacity, dan Operator).");
+                return;
+            }
+
+            // Memformat tanggal dan waktu
+            const date = new Date(dateTimeValue);
+            const tanggal = date.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const waktu = date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+            const tanggalPengecekan = `${tanggal} ${waktu}`;
+
+            const tableBody = document.querySelector("#freqtimeTable tbody");
+            const newRow = tableBody.insertRow();
+
+            const no = nomorUrut++;
+
+            // Membuat HTML untuk setiap sel di baris baru berdasarkan input form
+            newRow.innerHTML = `
+                <td>${no}</td>
+                <td>${tanggalPengecekan}</td>
+                <td>${fileName}</td>
+                <td>${capacity}</td>
+                <td>${ledPower}</td>
+                <td>${ledOsc}</td>
+                <td>${ledExt}</td>
+                <td>${ledNormal}</td>
+                <td>${ledXyz}</td>
+                <td>${ledGps}</td>
+                <td>${ledNm1}</td>
+                <td>${keterangan}</td>
+                <td>${operator}</td>
+            `;
+            
+            // Mengosongkan beberapa input setelah ditambahkan untuk entri berikutnya
+            document.getElementById('checkDateTime').value = '';
+            document.getElementById('fileNameMid').value = '';
+            document.getElementById('capacityKbps').value = '';
+            document.getElementById('operatorOpt').value = '';
+            document.getElementById('keterangan').value = 'Normal'; // Reset keterangan ke default
+        }
+    </script>
+
+</body>
+</html>

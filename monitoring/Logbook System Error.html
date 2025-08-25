@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logbook System Error - Sistem Tanda Waktu Nasional</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 20px;
+        }
+        .container {
+            max-width: 95%;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #002dcf;
+            margin: 0;
+        }
+        .header h2 {
+            color: #495057;
+            margin: 5px 0;
+            font-weight: 400;
+        }
+        /* Form Styling */
+        .form-container {
+            background-color: #e6e6e9;
+            color: #020202;
+            border: 1px solid #f5c6cb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .form-container h3 {
+            text-align: center;
+            margin-top: 0;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea {
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        /* Styling untuk input file dan pratinjau */
+        #imagePreview {
+            max-width: 200px;
+            max-height: 200px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: none; /* Sembunyikan secara default */
+        }
+        .submit-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #23a454;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        /* Table Styling */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #ccc;
+            vertical-align: top;
+        }
+        thead {
+            background-color: #fafcff;
+            color: white;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        /* Styling untuk gambar di dalam tabel */
+        td img {
+            max-width: 250px;
+            max-height: 250px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>LOGBOOK SYSTEM ERROR</h1>
+            <h2>SISTEM TANDA WAKTU NASIONAL</h2>
+        </div>
+
+        <!-- Formulir Entri Data Manual -->
+        <div class="form-container">
+            <h3>Tambah Log Error Baru</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="logHari">Hari</label>
+                    <input type="text" id="logHari" placeholder="Contoh: Senin">
+                </div>
+                <div class="form-group">
+                    <label for="logTanggal">Tanggal</label>
+                    <input type="date" id="logTanggal">
+                </div>
+                <div class="form-group">
+                    <label for="logPukul">Pukul</label>
+                    <input type="time" id="logPukul" step="1">
+                </div>
+            </div>
+            <div class="form-group" style="margin-top: 15px;">
+                <label for="logKendala">Update Kendala</label>
+                <textarea id="logKendala" placeholder="Jelaskan kendala yang terjadi"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="logSolusi">Update Solusi</label>
+                <textarea id="logSolusi" placeholder="Jelaskan solusi yang diterapkan"></textarea>
+            </div>
+            <!-- Input untuk upload gambar -->
+            <div class="form-group">
+                <label for="logGambar">Upload Gambar Kendala (Opsional)</label>
+                <input type="file" id="logGambar" accept="image/*">
+                <img id="imagePreview" src="#" alt="Pratinjau Gambar"/>
+            </div>
+            <button class="submit-button" onclick="submitLog()">Submit Data</button>
+        </div>
+
+        <div class="table-container">
+            <table id="logbookTable">
+                <thead>
+                    <tr>
+                        <th>NO</th>
+                        <th>HARI</th>
+                        <th>TANGGAL</th>
+                        <th>PUKUL</th>
+                        <th>UPDATE KENDALA DAN SOLUSI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ... baris data lainnya ... -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const imageInput = document.getElementById('logGambar');
+        const imagePreview = document.getElementById('imagePreview');
+
+        // Fungsi untuk menampilkan pratinjau gambar
+        imageInput.onchange = evt => {
+            const [file] = imageInput.files;
+            if (file) {
+                imagePreview.src = URL.createObjectURL(file);
+                imagePreview.style.display = 'block';
+            } else {
+                imagePreview.style.display = 'none';
+            }
+        };
+
+        let nomorUrut = 11; 
+
+        function submitLog() {
+            // Mengambil nilai dari form
+            const hari = document.getElementById('logHari').value;
+            const tanggalValue = document.getElementById('logTanggal').value;
+            const pukul = document.getElementById('logPukul').value;
+            const kendala = document.getElementById('logKendala').value;
+            const solusi = document.getElementById('logSolusi').value;
+            const gambarFile = imageInput.files[0];
+
+            if (!hari || !tanggalValue || !pukul || !kendala || !solusi) {
+                alert("Harap isi semua field teks.");
+                return;
+            }
+
+            // Format tanggal
+            const date = new Date(tanggalValue + 'T00:00:00');
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const tanggalFormatted = date.toLocaleDateString('id-ID', options);
+
+            const tableBody = document.querySelector("#logbookTable tbody");
+            const newRow = tableBody.insertRow();
+            
+            let gambarHTML = '';
+            // Proses gambar jika ada
+            if (gambarFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // e.target.result berisi data URL base64 dari gambar
+                    gambarHTML = `<br><img src="${e.target.result}" alt="Bukti Kendala">`;
+                    // Membangun sel setelah gambar selesai dibaca
+                    newRow.innerHTML = `
+                        <td>${nomorUrut++}</td>
+                        <td>${hari}</td>
+                        <td>${tanggalFormatted}</td>
+                        <td>${pukul}</td>
+                        <td><b>Kendala:</b> ${kendala}<br><b>Solusi:</b> ${solusi}${gambarHTML}</td>
+                    `;
+                };
+                reader.readAsDataURL(gambarFile); // Membaca file sebagai Data URL
+            } else {
+                 // Membangun sel tanpa gambar
+                 newRow.innerHTML = `
+                    <td>${nomorUrut++}</td>
+                    <td>${hari}</td>
+                    <td>${tanggalFormatted}</td>
+                    <td>${pukul}</td>
+                    <td><b>Kendala:</b> ${kendala}<br><b>Solusi:</b> ${solusi}</td>
+                `;
+            }
+            
+            // Reset form
+            document.getElementById('logHari').value = '';
+            document.getElementById('logTanggal').value = '';
+            document.getElementById('logPukul').value = '';
+            document.getElementById('logKendala').value = '';
+            document.getElementById('logSolusi').value = '';
+            imageInput.value = ''; // Mengosongkan input file
+            imagePreview.style.display = 'none'; // Menyembunyikan pratinjau
+        }
+    </script>
+
+</body>
+</html>

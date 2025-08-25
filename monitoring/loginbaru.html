@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Tecton</title>
+    <style>
+        /* Mengimpor Font dari Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        /* Variabel Warna untuk kemudahan kustomisasi */
+        :root {
+            --primary-color: #00a99d; /* Warna hijau toska utama */
+            --button-color: #007bff;   /* Warna biru untuk tombol */
+            --light-gray-bg: #f3f4f6;  /* Warna latar belakang input */
+            --border-color: #e5e7eb;   /* Warna border */
+            --text-dark: #1f2937;     /* Warna teks utama */
+            --text-secondary: #6b7280; /* Warna teks sekunder */
+        }
+
+        /* Reset CSS dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Kontainer utama dengan Flexbox */
+        .container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Sisi Kiri: Bagian Form */
+        .login-section {
+            width: 50%;
+            padding: 40px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Sisi Kanan: Bagian Gambar */
+        .image-section {
+            width: 50%;
+            background-image: url('https://ptsp.bmkg.go.id/resources/themes/frontend_ptsp/images/icons/katalog.png'); /* URL Gambar diperbaiki */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: left;
+            padding: 40px;
+            position: relative;
+        }
+        
+        /* Overlay gelap pada gambar agar teks lebih terbaca */
+        .image-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .image-text {
+            position: relative; /* Pastikan teks berada di atas overlay */
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        /* --- Gaya untuk Bagian Form --- */
+
+        .login-header {
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 2.5rem;
+        }
+        
+        .logo svg {
+            height: 35px;
+            width: auto;
+            margin-right: 12px;
+        }
+
+        .stepper {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .step.active {
+            opacity: 1;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            background-color: var(--light-gray-bg);
+        }
+
+        .step.active .step-number {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .step-label strong {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .step-label span {
+            font-size: 0.8rem;
+        }
+        
+        .login-form h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--light-gray-bg);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(0, 169, 157, 0.2);
+        }
+        
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Placeholder untuk reCAPTCHA */
+        .recaptcha {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .recaptcha input {
+            margin-right: 10px;
+        }
+
+        .recaptcha-logo {
+            margin-left: auto;
+            text-align: center;
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+        }
+        .recaptcha-logo img {
+            width: 32px;
+        }
+
+        .register-link a {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--button-color);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .next-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* --- Desain Responsif untuk Layar Kecil --- */
+        @media (max-width: 992px) {
+            .login-section {
+                width: 60%;
+                padding: 40px;
+            }
+            .image-section {
+                width: 40%;
+            }
+            .image-text {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .login-section, .image-section {
+                width: 100%;
+            }
+            .image-section {
+                min-height: 300px;
+                order: -1; /* Pindahkan gambar ke atas pada mode mobile */
+            }
+            .login-section {
+                padding: 30px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="login-section">
+            <header class="login-header">
+                <div class="logo">
+                    <svg viewBox="0 0 172 172" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M112.553 171.016L171.016 112.553V58.4627L112.553 0H58.4627L0 58.4627V112.553L58.4627 171.016H112.553Z" fill="#00A99D"></path><path d="M123.633 47.383L86.0081 85.0081L48.383 47.383L35.7578 60.0082L73.3829 97.6333L35.7578 135.258L48.383 147.883L86.0081 110.258L123.633 147.883L136.258 135.258L98.6332 97.6333L136.258 60.0082L123.633 47.383Z" fill="white"></path></svg>
+                    <span>JAM ATOM CESIUM</span>
+                </div>
+                <div class="stepper">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <div class="step-label">
+                            <strong>Login</strong>
+                            <span>Login details</span>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-label">
+                            <strong>Project</strong>
+                            <span>Choose project</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="login-form">
+                <h1>Welcome to Monitoring Jam Atom!</h1>
+                <form action="login.php" method="POST">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" value="tandawaktunasional@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" value="tandawaktu123">
+                    </div>
+
+                    <div class="form-footer">
+                        <div class="recaptcha">
+                            <input type="checkbox" id="robot-check">
+                            <label for="robot-check">Saya bukan robot</label>
+                            <div class="recaptcha-logo">
+                                <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png" alt="reCAPTCHA logo">
+                                <span>reCAPTCHA</span>
+                            </div>
+                        </div>
+                        <div class="register-link">
+                            <a href="#">Have a Project? Register now!</a>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="next-btn">Next</button>
+                </form>
+            </main>
+        </div>
+        
+        <div class="image-section">
+            <div class="image-text">
+                Monitoring Tanda<br>Waktu<br>Nasional<br>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

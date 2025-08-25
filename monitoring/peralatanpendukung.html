@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Check List Peralatan Tanda Waktu</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 20px;
+        }
+        .container {
+            max-width: 95%;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #0056b3;
+            margin: 0;
+        }
+        /* Form Styling */
+        .form-entry-container {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .form-entry-container h2 {
+            text-align: center;
+            margin-top: 0;
+            color: #333;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+            font-size: 0.9em;
+        }
+        .form-group input, .form-group select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        fieldset {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            grid-column: 1 / -1;
+        }
+        legend {
+            font-weight: bold;
+            color: #0056b3;
+            padding: 0 10px;
+        }
+        .submit-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .submit-button:hover {
+            background-color: #218838;
+        }
+        /* Table Styling */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+        th, td {
+            padding: 10px 12px;
+            text-align: center;
+            border: 1px solid #ccc;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #0050a0;
+            padding-bottom: 10px;
+        }
+        thead {
+            background-color: #0056b3;
+            color: white;
+        }
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+        thead tr:nth-child(2) th {
+            top: 40px; 
+        }
+        .sub-header {
+            background-color: #0069d9;
+        }
+               /* Styling untuk tombol Back dan Save */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .action-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-back {
+            background-color: #e74c3c; /* Merah */
+        }
+        .btn-save {
+            background-color: #1abc9c; /* Hijau/Teal */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>form Check List Peralatan Tanda Waktu</h1>
+        </div>
+
+        <!-- Formulir Entri Data Manual Lengkap -->
+        <div class="Form-entry-container">
+            <h2>Form Entri Data Pengecekan</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="checkDateTime">Tanggal & Waktu</label>
+                    <input type="datetime-local" id="checkDateTime" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="operatorOpt">Operator (OPT)</label>
+                    <input type="text" id="operatorOpt" placeholder="e.g., MDM">
+                </div>
+                <div class="form-group">
+                    <label for="fanStatus">Status Fan Error</label>
+                    <input type="text" id="fanStatus" value="Normal">
+                </div>
+            </div>
+
+            <fieldset>
+                <legend>Status Peralatan</legend>
+                <div class="form-grid" id="equipmentStatusForm">
+                    <!-- Fields will be generated by JavaScript -->
+                </div>
+            </fieldset>
+            
+            <button class="submit-button" onclick="tambahBaris()">Submit Data Pengecekan</button>
+        </div>
+
+        <div class="table-container">
+            <table id="logbookTable">
+                <thead>
+                    <!-- Header Tabel Lengkap -->
+                    <tr>
+                        <th rowspan="2">No</th>
+                        <th rowspan="2">Date / Time (P/S)</th>
+                        <th rowspan="2">OPT</th>
+                        <th colspan="2">1. TP Link (switch Hub 1)</th>
+                        <th colspan="1">2. Switch Hub 2</th>
+                        <th colspan="2">3. Freqtime PDA 1 PPS</th>
+                        <th colspan="4">4. Symetricon PDA 10 MHz</th>
+                        <th colspan="2">5. NTP Server (Spectracom)</th>
+                        <th colspan="4">6. NTP Server (S650)</th>
+                        <th colspan="4">7. Microchip</th>
+                        <th colspan="3">8. Onogo Data Transync</th>
+                        <th colspan="4">9. Freqtime Switch FT-SW</th>
+                        <th colspan="2">10. Universal Freq Counter</th>
+                        <th colspan="1">11. Keysight</th>
+                        <th colspan="9">12. CISCO</th>
+                        <th colspan="2">13. UPS 1 (atas)</th>
+                        <th colspan="3">14. UPS 2 (bawah)</th>
+                        <th colspan="4">15. Display Jam Digital</th>
+                        <th rowspan="2">Status Fan Error</th>
+                    </tr>
+                    <tr class="sub-header">
+                        <th>Power (On/merah)</th><th>Sistem (On)</th>
+                        <th>Power (On)</th>
+                        <th>power (On)</th><th>1 PPS (On)</th>
+                        <th>10 MHz (Off)</th><th>power (On)</th><th>1 MHz (Off)</th><th>5 MHz (Off)</th>
+                        <th>10 MHz (On)</th><th>LED 1-15 (On)</th>
+                        <th>Power (On)</th><th>Sync (On)</th><th>Fault (Off)</th><th>Sync (On)</th>
+                        <th>Network (On)</th><th>Alarm (On)</th><th>Status (On)</th><th>Alarm (Off)</th>
+                        <th>Sync (On)</th><th>Output (On)</th><th>Alarm (Off)</th>
+                        <th>1 PPS (On)</th><th>Output (Off)</th><th>Local (On)</th><th>Remote (Off)</th>
+                        <th>Power (On)</th><th>LED 1 (On)</th>
+                        <th>Power (On)</th>
+                        <th>Power/Run (On)</th><th>PVDM0 (On)</th><th>Telkom Hub (On)</th><th>Switch (On)</th><th>LAN 3 (On)</th><th>EN (On)</th><th>TVRI (On)</th><th>RRI (On)</th><th>Radio Pantai (On)</th>
+                        <th>Power (On)</th><th>Status 1-5 (On)</th>
+                        <th>Power (On)</th><th>Status Baterai (4)</th><th>Status beban (1)</th>
+                        <th>Lobby Gedung A (On)</th><th>Museum (On)</th><th>Atas Ruang Jam (On)</th><th>Atas Gedung A (On)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data akan ditambahkan di sini oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+                    <!-- Tombol Back dan Save ditambahkan di sini -->
+        <div class="action-buttons">
+            <button class="action-button btn-back" onclick="window.history.back()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button class="action-button btn-save" onclick="tambahBaris()">
+                <i class="fas fa-save"></i> Save
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const equipmentList = [
+            { group: '1. TP Link', items: ['Power (On/merah)', 'Sistem (On)'], defaults: ['V', 'V'] },
+            { group: '2. Switch Hub 2', items: ['Power (On)'], defaults: ['V'] },
+            { group: '3. Freqtime PDA', items: ['power (On)', '1 PPS (On)'], defaults: ['V', 'V'] },
+            { group: '4. Symetricon PDA', items: ['10 MHz (Off)', 'power (On)', '1 MHz (Off)', '5 MHz (Off)'], defaults: ['-', 'V', '-', '-'] },
+            { group: '5. NTP Spectracom', items: ['10 MHz (On)', 'LED 1-15 (On)'], defaults: ['V', 'V'] },
+            { group: '6. NTP S650', items: ['Power (On)', 'Sync (On)', 'Fault (Off)', 'Sync (On)'], defaults: ['V', 'V', 'V', 'V'] },
+            { group: '7. Microchip', items: ['Network (On)', 'Alarm (On)', 'Status (On)', 'Alarm (Off)'], defaults: ['V', 'V', 'V', 'V'] },
+            { group: '8. Onogo Data', items: ['Sync (On)', 'Output (On)', 'Alarm (Off)'], defaults: ['V', 'V', '-'] },
+            { group: '9. Freqtime Switch', items: ['1 PPS (On)', 'Output (Off)', 'Local (On)', 'Remote (Off)'], defaults: ['V', 'V', 'V', 'V'] },
+            { group: '10. Freq Counter', items: ['Power (On)', 'LED 1 (On)'], defaults: ['V', 'V'] },
+            { group: '11. Keysight', items: ['Power (On)'], defaults: ['V'] },
+            { group: '12. CISCO', items: ['Power/Run (On)', 'PVDM0 (On)', 'Telkom Hub (On)', 'Switch (On)', 'LAN 3 (On)', 'EN (On)', 'TVRI (On)', 'RRI (On)', 'Radio Pantai (On)'], defaults: Array(9).fill('V') },
+            { group: '13. UPS 1', items: ['Power (On)', 'Status 1-5 (On)'], defaults: ['V', 'V'] },
+            { group: '14. UPS 2', items: ['Power (On)', 'Status Baterai (4)', 'Status beban (1)'], defaults: ['V', 'V', 'V'] },
+            { group: '15. Display Jam', items: ['Lobby Gedung A (On)', 'Museum (On)', 'Atas Ruang Jam (On)', 'Atas Gedung A (On)'], defaults: Array(4).fill('V') }
+        ];
+
+        // Generate Form Fields Dynamically
+        const formGrid = document.getElementById('equipmentStatusForm');
+        let fieldCounter = 1;
+        equipmentList.forEach(equip => {
+            equip.items.forEach((item, index) => {
+                const isSelect = ['V', '-'].includes(equip.defaults[index]);
+                const formGroup = document.createElement('div');
+                formGroup.className = 'form-group';
+                
+                const label = document.createElement('label');
+                label.setAttribute('for', `val${fieldCounter}`);
+                label.textContent = `${equip.group} - ${item}`;
+                
+                let input;
+                if (isSelect) {
+                    input = document.createElement('select');
+                    input.id = `val${fieldCounter}`;
+                    const optionV = new Option('V', 'V');
+                    const optionDash = new Option('-', '-');
+                    input.add(optionV);
+                    input.add(optionDash);
+                    input.value = equip.defaults[index];
+                } else {
+                    input = document.createElement('input');
+                    input.type = 'text';
+                    input.id = `val${fieldCounter}`;
+                    input.value = equip.defaults[index];
+                }
+                
+                formGroup.appendChild(label);
+                formGroup.appendChild(input);
+                formGrid.appendChild(formGroup);
+                fieldCounter++;
+            });
+        });
+
+        let nomorUrut = 1;
+
+        function tambahBaris() {
+            const dateTimeValue = document.getElementById('checkDateTime').value;
+            const operator = document.getElementById('operatorOpt').value.toUpperCase();
+            const fanStatus = document.getElementById('fanStatus').value;
+
+            if (!dateTimeValue || !operator) {
+                alert("Harap isi Tanggal & Waktu dan Operator.");
+                return;
+            }
+
+            const date = new Date(dateTimeValue);
+            const tanggalPengecekan = date.toLocaleString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+            const tableBody = document.querySelector("#logbookTable tbody");
+            const newRow = tableBody.insertRow();
+
+            let cellsHTML = `<td>${nomorUrut++}</td><td>${tanggalPengecekan}</td><td>${operator}</td>`;
+            
+            for (let i = 1; i < fieldCounter; i++) {
+                const value = document.getElementById(`val${i}`).value;
+                cellsHTML += `<td>${value}</td>`;
+            }
+            
+            cellsHTML += `<td>${fanStatus}</td>`;
+            newRow.innerHTML = cellsHTML;
+            
+            // Reset form
+            document.getElementById('checkDateTime').value = '';
+            document.getElementById('operatorOpt').value = '';
+            document.getElementById('fanStatus').value = 'Normal';
+        }
+    </script>
+
+</body>
+</html>
